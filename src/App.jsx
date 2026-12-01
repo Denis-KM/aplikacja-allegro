@@ -9,7 +9,7 @@ import { products } from "./data/products";
 function App() {
   const [search, setSearch] = useState("");
 
-  // koszyk: lista { id, qty }, zapamiętana w localStorage
+  // koszyk: lista { id, quantity }, zapamiętana w localStorage
   const [cart, setCart] = useState(() => {
     const saved = localStorage.getItem("cart");
     return saved ? JSON.parse(saved) : [];
@@ -19,20 +19,20 @@ function App() {
     localStorage.setItem("cart", JSON.stringify(cart));
   }, [cart]);
 
-  function addToCart(id, qty = 1) {
+  function addToCart(id, quantity = 1) {
     const existing = cart.find((c) => c.id === id);
     if (existing) {
-      setCart(cart.map((c) => (c.id === id ? { ...c, qty: c.qty + qty } : c)));
+      setCart(cart.map((c) => (c.id === id ? { ...c, quantity: c.quantity + quantity } : c)));
     } else {
-      setCart([...cart, { id, qty }]);
+      setCart([...cart, { id, quantity: quantity }]);
     }
   }
 
-  function changeQty(id, change) {
+  function changeQuantity(id, change) {
     setCart(
       cart
-        .map((c) => (c.id === id ? { ...c, qty: c.qty + change } : c))
-        .filter((c) => c.qty > 0)
+        .map((c) => (c.id === id ? { ...c, quantity: c.quantity + change } : c))
+        .filter((c) => c.quantity > 0)
     );
   }
 
@@ -44,7 +44,7 @@ function App() {
     setCart([]);
   }
 
-  const cartCount = cart.reduce((sum, c) => sum + c.qty, 0);
+  const cartCount = cart.reduce((sum, c) => sum + c.quantity, 0);
 
   return (
     <>
@@ -55,7 +55,7 @@ function App() {
         <Route
           path="/cart"
           element={
-            <Cart cart={cart} products={products} changeQty={changeQty} removeFromCart={removeFromCart} clearCart={clearCart} />
+            <Cart cart={cart} products={products} changeQuantity={changeQuantity} removeFromCart={removeFromCart} clearCart={clearCart} />
           }
         />
       </Routes>

@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { formatPrice } from "../data/products";
 
-function Cart({ cart, products, changeQty, removeFromCart, clearCart }) {
+function Cart({ cart, products, changeQuantity, removeFromCart, clearCart }) {
   const [ordered, setOrdered] = useState(false);
 
-  const items = cart.map((c) => ({ ...products.find((p) => p.id === c.id), qty: c.qty }));
-  const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const items = cart.map((c) => ({ ...products.find((p) => p.id === c.id), quantity: c.quantity }));
+  const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   function handleOrder() {
     clearCart();
@@ -54,11 +54,11 @@ function Cart({ cart, products, changeQty, removeFromCart, clearCart }) {
                 </button>
               </div>
               <div className="flex items-center border border-gray-300 rounded">
-                <button onClick={() => changeQty(item.id, -1)} className="px-3 py-1 hover:bg-gray-100">−</button>
-                <span className="px-2 font-semibold">{item.qty}</span>
-                <button onClick={() => changeQty(item.id, 1)} className="px-3 py-1 hover:bg-gray-100">+</button>
+                <button onClick={() => changeQuantity(item.id, -1)} className="px-3 py-1 hover:bg-gray-100">−</button>
+                <span className="px-2 font-semibold">{item.quantity}</span>
+                <button onClick={() => changeQuantity(item.id, 1)} className="px-3 py-1 hover:bg-gray-100">+</button>
               </div>
-              <p className="font-extrabold w-28 text-right">{formatPrice(item.price * item.qty)}</p>
+              <p className="font-extrabold w-28 text-right">{formatPrice(item.price * item.quantity)}</p>
             </li>
           ))}
         </ul>

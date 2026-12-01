@@ -23,7 +23,6 @@ function Header({ search, setSearch, cartCount }) {
             placeholder="czego szukasz?"
             className="flex-1 px-4 py-2 outline-none min-w-0"
           />
-          <button className="bg-ink text-white font-semibold px-5 hover:bg-black">Szukaj</button>
         </div>
 
         <Link to="/cart" className="text-white font-semibold flex items-center gap-2 whitespace-nowrap">
