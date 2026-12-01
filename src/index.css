@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-allegro: #ff5a00;
+  --color-allegro-dark: #e04f00;
+  --color-page: #f7f7f7;
+  --color-ink: #222222;
+  --color-smart: #00a790;
+  --font-sans: "Open Sans", Arial, sans-serif;
+}
+
+body {
+  background-color: var(--color-page);
+  color: var(--color-ink);
+}
