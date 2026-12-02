@@ -1,5 +1,8 @@
 # Allegro clone (projekt szkolny)
 
+## Autor
+Denis Marzec
+
 Uproszczony klon Allegro zrobiony w React (Vite) + Tailwind CSS, w czystym JavaScripcie.
 
 ## Funkcje
