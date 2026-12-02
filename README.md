@@ -1,9 +1,9 @@
 # Aplikacja Allegro
 
+Uproszczony klon Allegro zrobiony w React (Vite) + Tailwind CSS, w czystym JavaScripcie.
+
 ## Autor
 Denis Marzec
-
-Uproszczony klon Allegro zrobiony w React (Vite) + Tailwind CSS, w czystym JavaScripcie.
 
 ## Funkcje
 - strona główna z 12 produktami (cena, opis, kategoria)
