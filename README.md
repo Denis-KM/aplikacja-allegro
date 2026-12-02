@@ -1,4 +1,4 @@
-# Allegro clone (projekt szkolny)
+# Aplikacja Allegro
 
 ## Autor
 Denis Marzec
